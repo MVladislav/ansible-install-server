@@ -11,7 +11,7 @@
     groups: "{{ item.group | default('adm, cdrom, sudo') }}"
     createhome: "{{ item.createhome | default('true') | bool }}"
     # sudo apt install whois && mkpasswd --method=sha-512
-    password: "{{ item.password }}"
+    password: "{{ item.password | default(omit) }}"
     # update_password: on_create
   loop: "{{ clients | flatten(levels=1) }}"
   when:

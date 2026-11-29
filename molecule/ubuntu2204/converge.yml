@@ -42,10 +42,10 @@
       apt_snap: true
       apt_qemu_guest_agent: true
       # apt_rasp_pi_pkg: false
-      apt_vpn_resolvconf: true
-      apt_vpn_wireguard: true
-      apt_vpn_openvpn: true
-      apt_vpn_openconnect: true
+      apt_vpn_resolvconf: false
+      apt_vpn_wireguard: false
+      apt_vpn_openvpn: false
+      apt_vpn_openconnect: false
       # apt_latex: false
       # apt_pandoc: false
       apt_john_the_ripper: true

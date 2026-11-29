@@ -1,0 +1,14 @@
+---
+- name: Prepare
+  hosts: all
+  gather_facts: false
+  tasks:
+    - name: Ensure ubuntu user exists
+      become: true
+      ansible.builtin.user:
+        name: ubuntu
+        state: present
+        shell: /bin/bash
+        groups: adm,cdrom,sudo
+        create_home: true
+      changed_when: false
