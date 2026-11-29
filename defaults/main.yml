@@ -235,15 +235,15 @@ install_server_apt:
   - name: libgles2-mesa-dev
     install: "{{ install_server_config.apt_libs | default('no') | bool }}"
   # ----------------------------------------------------------------------------
+  # - name: libnet1-dev
+  #   install: "{{ install_server_config.apt_libs | default('no') | bool }}"
+  # - name: libnet1
+  #   install: "{{ install_server_config.apt_libs | default('no') | bool }}"
+  # - name: libpcap0.8-dev
+  #   install: "{{ install_server_config.apt_libs | default('no') | bool }}"
+  # - name: libpcap0.8
+  #   install: "{{ install_server_config.apt_libs | default('no') | bool }}"
   - name: libnet1-dev
-    install: "{{ install_server_config.apt_libs | default('no') | bool }}"
-  - name: libnet1
-    install: "{{ install_server_config.apt_libs | default('no') | bool }}"
-  - name: libpcap0.8-dev
-    install: "{{ install_server_config.apt_libs | default('no') | bool }}"
-  - name: libpcap0.8
-    install: "{{ install_server_config.apt_libs | default('no') | bool }}"
-  - name: libpcap-dev
     install: "{{ install_server_config.apt_libs | default('no') | bool }}"
   # ----------------------------------------------------------------------------
   - name: libssl-dev

@@ -16,6 +16,7 @@
     install_server_git_email: ubuntu
     # some version manually needs to checked and updated
     install_server_links_to_check_update:
+      lua_version: 5.4
       # https://snapcraft.io/node
       snap_node_version: 21
       java_version: 21
@@ -90,7 +91,6 @@
       pip_black: true
       pip_mypy: true
       pip_pre_commit: true
-      pip_openconnect_sso: true
       pip_ansible: true
       # NPM --------------------------------
       # npm_typescript: false
