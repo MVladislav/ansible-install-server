@@ -5,7 +5,6 @@
 - name: "SERVER | PRE | run apt cache update"
   become: true
   ansible.builtin.apt:
-    force_apt_get: true
     update_cache: true
   tags:
     - install_server
@@ -44,8 +43,3 @@
     - install_server
     - pre
     - shell
-
-# ------------------------------------------------------------------------------
-# SUFFIX
-- name: "SERVER | pre | run suffix in pre"
-  ansible.builtin.include_tasks: suffix.yml

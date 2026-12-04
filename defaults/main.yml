@@ -34,7 +34,6 @@ install_server_config:
   # APT (1) -------------------------------
   apt_base: false
   apt_duf: false
-  apt_exa: false
   apt_eza: false
   apt_bat: false
   apt_ncdu: false
@@ -56,7 +55,6 @@ install_server_config:
   apt_snap: false
   apt_qemu_guest_agent: false
   apt_rasp_pi_pkg: false
-  apt_vpn_resolvconf: false
   apt_vpn_wireguard: false
   apt_vpn_openvpn: false
   apt_vpn_openconnect: false
@@ -91,7 +89,6 @@ install_server_config:
   # flatpak_nmap: false
   # OTHER --------------------------------
   inst_git_conf: false # NOTE: depends on clients[...].dev
-  inst_fonts: false
   inst_zsh_conf: false # NOTE: depends on clients[...].dev
   inst_tmux_conf: false # NOTE: depends on clients[...].dev
   inst_nvim_conf: false # NOTE: depends on clients[...].dev
@@ -134,8 +131,6 @@ install_server_apt:
   # --------------------------------
   - name: duf
     install: "{{ install_server_config.apt_duf | default('no') | bool }}"
-  - name: exa
-    install: "{{ install_server_config.apt_exa | default('no') | bool }}"
   - name: eza
     install: "{{ install_server_config.apt_eza | default('no') | bool }}"
   - name: bat
@@ -314,8 +309,6 @@ install_server_apt:
   - name: linux-modules-extra-raspi
     install: "{{ install_server_config.apt_rasp_pi_pkg | default('no') | bool }}"
   # ----------------------------------------------------------------------------
-  - name: resolvconf
-    install: "{{ install_server_config.apt_vpn_resolvconf | default('no') | bool }}"
   - name: wireguard
     install: "{{ install_server_config.apt_vpn_wireguard | default('no') | bool }}"
   - name: openvpn
@@ -351,11 +344,9 @@ install_server_apt:
     install: "{{ install_server_config.apt_pandoc | default('no') | bool }}"
   - name: texlive-fonts-recommended
     install: "{{ install_server_config.apt_pandoc | default('no') | bool }}"
-  - name: texlive-latex-extra
-    install: "{{ install_server_config.apt_pandoc | default('no') | bool }}"
   # --------------------------------
   - name: john
-    install: "{{ install_server_config.apt_apt_john_the_ripper | default('no') | bool }}"
+    install: "{{ install_server_config.apt_john_the_ripper | default('no') | bool }}"
   - name: nmap
     install: "{{ install_server_config.apt_nmap | default('no') | bool }}"
 
@@ -585,21 +576,6 @@ install_server_git:
           filename: "commit-msg"
         - template: "pre-commit.j2"
           filename: "pre-commit"
-
-# ------------------------------------------------------------------------------
-# FONTS
-# install_server_config.inst_fonts
-# https://github.com/ryanoasis/nerd-fonts/releases
-install_server_fonts:
-  fonts_dst: ~/.local/share/fonts/nerd-fonts
-  fonts_src:
-    - https://github.com/ryanoasis/nerd-fonts/releases/download/v3.2.1/NerdFontsSymbolsOnly.tar.xz
-    - https://github.com/ryanoasis/nerd-fonts/releases/download/v3.2.1/FiraCode.tar.xz
-    - https://github.com/ryanoasis/nerd-fonts/releases/download/v3.2.1/Hack.tar.xz
-    - https://github.com/ryanoasis/nerd-fonts/releases/download/v3.2.1/UbuntuMono.tar.xz
-    - https://github.com/ryanoasis/nerd-fonts/releases/download/v3.2.1/FiraMono.tar.xz
-    - https://github.com/ryanoasis/nerd-fonts/releases/download/v3.2.1/RobotoMono.tar.xz
-    - https://github.com/ryanoasis/nerd-fonts/releases/download/v3.2.1/ProggyClean.tar.xz
 
 # ------------------------------------------------------------------------------
 # ZSH

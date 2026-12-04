@@ -5,7 +5,7 @@
 # CHECK IF SERVICE INSTALLED
 - name: "SERVER | snap | check if service installed"
   become: true
-  ansible.builtin.command: which snap
+  ansible.builtin.command: snap --version
   register: is_snap_exist
   changed_when: false
   failed_when: false
@@ -16,7 +16,7 @@
     - snap
 
 # ------------------------------------------------------------------------------
-- name: "SERVER | snap | start udev and snapd"
+- name: "SERVER | snap | start snapd"
   become: true
   ansible.builtin.systemd:
     name: "{{ item }}"
@@ -25,7 +25,6 @@
     masked: false
     state: started
   loop:
-    - systemd-udevd.service
     - snapd.service
   when:
     - install_server_snap is defined
@@ -33,6 +32,21 @@
     - is_snap_exist.rc == 0
   tags:
     - molecule-idempotence-notest
+    - install_server
+    - snap
+
+# ------------------------------------------------------------------------------
+- name: "SERVER | snap | show selected snaps (classic/channel)"
+  ansible.builtin.debug:
+    msg: "{{ item.name }} - classic={{ item.classic | default(false) | bool }}, channel={{ item.channel | default('stable') }}"
+  loop: "{{ install_server_snap | selectattr('install', 'defined') | selectattr('install', 'eq', true) | list }}"
+  loop_control:
+    label: "{{ item.name }}"
+  when:
+    - install_server_snap is defined
+    - is_snap_exist.rc is defined
+    - is_snap_exist.rc == 0
+  tags:
     - install_server
     - snap
 

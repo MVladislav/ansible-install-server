@@ -42,7 +42,6 @@
       apt_snap: true
       apt_qemu_guest_agent: true
       # apt_rasp_pi_pkg: false
-      apt_vpn_resolvconf: true
       apt_vpn_wireguard: true
       apt_vpn_openvpn: true
       apt_vpn_openconnect: true
@@ -76,7 +75,6 @@
       # flatpak_nmap: false
       # OTHER --------------------------------
       inst_git_conf: true
-      inst_fonts: true
       inst_zsh_conf: true
       inst_tmux_conf: true
       inst_nvim_conf: true

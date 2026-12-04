@@ -49,36 +49,6 @@
     - post
 
 # ------------------------------------------------------------------------------
-- name: "SERVER | POST | check for 'remmina' service"
-  become: true
-  ansible.builtin.shell: |
-    set -o pipefail &&
-    systemctl show snap.remmina.ssh-agent.service | grep LoadState | cut -d = -f 2
-  args:
-    executable: /bin/bash
-  register: service_status_remmina
-  changed_when: false
-  check_mode: false
-  tags:
-    - install_server
-    - post
-
-- name: "SERVER | POST | disable 'remmina' service"
-  become: true
-  ansible.builtin.systemd:
-    name: snap.remmina.ssh-agent.service
-    daemon_reload: false
-    enabled: false
-    masked: true
-    state: stopped
-  failed_when: false # NOTE: sometimes throws error
-  when:
-    - service_status_remmina.stdout == "loaded"
-  tags:
-    - install_server
-    - post
-
-# ------------------------------------------------------------------------------
 - name: "SERVER | POST | check for 'iperf3' service"
   become: true
   ansible.builtin.shell: |
@@ -86,7 +56,7 @@
     systemctl show iperf3.service | grep LoadState | cut -d = -f 2
   args:
     executable: /bin/bash
-  register: service_status_remmina
+  register: service_status_iperf3
   changed_when: false
   check_mode: false
   tags:
@@ -102,7 +72,7 @@
     masked: true
     state: stopped
   when:
-    - service_status_remmina.stdout == "loaded"
+    - service_status_iperf3.stdout == "loaded"
   tags:
     - install_server
     - post

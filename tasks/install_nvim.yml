@@ -7,7 +7,6 @@
   ansible.builtin.apt:
     pkg: "{{ item }}"
     state: present
-    force_apt_get: true # apt-get instead of aptitude
   loop: "{{ install_server_nvim.apt_dependencies | flatten(levels=1) }}"
   tags:
     - install_server
@@ -96,9 +95,9 @@
     owner: "{{ outer_item.name }}"
     group: "{{ outer_item.name }}"
     mode: "0640"
-  with_subelements:
-    - "{{ install_server_nvim.configs }}"
-    - files
+  loop: "{{ install_server_nvim.configs | subelements('files') }}"
+  loop_control:
+    label: "{{ item.1 }}"
   tags:
     - install_server
     - nvim

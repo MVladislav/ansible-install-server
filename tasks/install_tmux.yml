@@ -7,7 +7,6 @@
   ansible.builtin.apt:
     pkg: "{{ install_server_tmux.apt_dependencies }}"
     state: present
-    force_apt_get: true # apt-get instead of aptitude
   tags:
     - install_server
     - tmux

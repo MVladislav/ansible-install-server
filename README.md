@@ -47,7 +47,6 @@ install_server_config:
   # APT (1) -------------------------------
   apt_base: false
   apt_duf: false
-  apt_exa: false
   apt_eza: false
   apt_bat: false
   apt_ncdu: false
@@ -69,7 +68,6 @@ install_server_config:
   apt_snap: false
   apt_qemu_guest_agent: false
   apt_rasp_pi_pkg: false
-  apt_vpn_resolvconf: false
   apt_vpn_wireguard: false
   apt_vpn_openvpn: false
   apt_vpn_openconnect: false
@@ -104,7 +102,6 @@ install_server_config:
   # flatpak_nmap: false
   # OTHER --------------------------------
   inst_git_conf: false # NOTE: depends on clients[...].dev
-  inst_fonts: false
   inst_zsh_conf: false # NOTE: depends on clients[...].dev
   inst_tmux_conf: false # NOTE: depends on clients[...].dev
   inst_nvim_conf: false # NOTE: depends on clients[...].dev
@@ -132,137 +129,139 @@ install_server_config:
 
 ## App list for possible install
 
+Each row is one app or a `*` group of related apps. Enable a row by setting the flag named after its method: `apt_*`, `snap_*`, `flatpak_*`, `dpkg_*`, `distribution_key_*` or `app_image_*`; per-user features use `gnome_*`, `vs_code_ext`, `firefox_setup` and `inst_fonts`. The complete flag list with defaults is in the YAML block above.
+
+`x` = supported method, `TODO` = planned, `*` = grouped flag.
+
 > some of below service installations includes more packages which combined by topic
 
-| App                    | snap | flathub | apt | pip | go  | source/conf | topic       |
-| :--------------------- | :--: | :-----: | :-: | :-: | :-: | :---------: | :---------- |
-| curl                   |      |         |  x  |     |     |             | base\*      |
-| rsync                  |      |         |  x  |     |     |             | base\*      |
-| git                    |      |         |  x  |     |     |             | base\*      |
-| vim                    |      |         |  x  |     |     |             | base\*      |
-| nano                   |      |         |  x  |     |     |             | base\*      |
-| duf                    |      |         |  x  |     |     |             | tool\*      |
-| exa                    |      |         |  x  |     |     |             | tool\*      |
-| eza                    |      |         |  x  |     |     |             | tool\*      |
-| bat                    |      |         |  x  |     |     |             | tool\*      |
-| ncdu                   |      |         |  x  |     |     |             | tool\*      |
-| dirmngr                |      |         |  x  |     |     |             | auth_priv\* |
-| gnupg                  |      |         |  x  |     |     |             | auth_priv\* |
-| libpam-u2f             |      |         |  x  |     |     |             | auth_priv\* |
-| libfido2-dev           |      |         |  x  |     |     |             | auth_priv\* |
-| openssl                |      |         |  x  |     |     |             | cert\*      |
-| ca-certificates        |      |         |  x  |     |     |             | cert\*      |
-| apt-transport-https    |      |         |  x  |     |     |             | cert\*      |
-| rar                    |      |         |  x  |     |     |             | archive\*   |
-| unrar                  |      |         |  x  |     |     |             | archive\*   |
-| zip                    |      |         |  x  |     |     |             | archive\*   |
-| p7zip-full             |      |         |  x  |     |     |             | archive\*   |
-| xz-utils               |      |         |  x  |     |     |             | archive\*   |
-| pigz                   |      |         |  x  |     |     |             | archive\*   |
-| jq                     |      |         |  x  |     |     |             | dev\*       |
-| iftop                  |      |         |  x  |     |     |             | dev\*       |
-| htop                   |      |         |  x  |     |     |             | dev\*       |
-| iotop                  |      |         |  x  |     |     |             | dev\*       |
-| nvtop                  |      |         |  x  |     |     |             | dev\*       |
-| powertop               |      |         |  x  |     |     |             | dev\*       |
-| sysstat                |      |         |  x  |     |     |             | dev\*       |
-| sysbench               |      |         |  x  |     |     |             | dev\*       |
-| smem                   |      |         |  x  |     |     |             | dev\*       |
-| iozone3                |      |         |  x  |     |     |             | dev\*       |
-| haveged                |      |         |  x  |     |     |             | dev\*       |
-| ethtool                |      |         |  x  |     |     |             | dev\*       |
-| net-tools              |      |         |  x  |     |     |             | dev\*       |
-| iperf3                 |      |         |  x  |     |     |             | dev\*       |
-| stress                 |      |         |  x  |     |     |             | dev\*       |
-| stress-ng              |      |         |  x  |     |     |             | dev\*       |
-| freeglut3-dev          |      |         |  x  |     |     |             | build\*     |
-| cmake                  |      |         |  x  |     |     |             | build\*     |
-| g++                    |      |         |  x  |     |     |             | build\*     |
-| build-essential        |      |         |  x  |     |     |             | build\*     |
-| autoconf               |      |         |  x  |     |     |             | build\*     |
-| pkg-config             |      |         |  x  |     |     |             | build\*     |
-| mesa-utils             |      |         |  x  |     |     |             | build\*     |
-| libgl1-mesa-dev        |      |         |  x  |     |     |             | libs\*      |
-| libegl1-mesa-dev       |      |         |  x  |     |     |             | libs\*      |
-| libgles2-mesa          |      |         |  x  |     |     |             | libs\*      |
-| libgles2-mesa-dev      |      |         |  x  |     |     |             | libs\*      |
-| libnet1-dev            |      |         |  x  |     |     |             | libs\*      |
-| libnet1                |      |         |  x  |     |     |             | libs\*      |
-| libpcap0.8-dev         |      |         |  x  |     |     |             | libs\*      |
-| libpcap0.8             |      |         |  x  |     |     |             | libs\*      |
-| libpcap-dev            |      |         |  x  |     |     |             | libs\*      |
-| libssl-dev             |      |         |  x  |     |     |             | libs\*      |
-| zlib1g-dev             |      |         |  x  |     |     |             | libs\*      |
-| libxml2-dev            |      |         |  x  |     |     |             | libs\*      |
-| libxslt1-dev           |      |         |  x  |     |     |             | libs\*      |
-| libffi-dev             |      |         |  x  |     |     |             | libs\*      |
-| libpq-dev              |      |         |  x  |     |     |             | libs\*      |
-| libgirepository1.0-dev |      |         |  x  |     |     |             | libs\*      |
-| libgpgme-dev           |      |         |  x  |     |     |             | libs\*      |
-| libboost-dev           |      |         |  x  |     |     |             | libs\*      |
-| php                    |      |         |  x  |     |     |             | php\*       |
-| php-gmp                |      |         |  x  |     |     |             | php\*       |
-| php-curl               |      |         |  x  |     |     |             | php\*       |
-| php-intl               |      |         |  x  |     |     |             | php\*       |
-| php-mbstring           |      |         |  x  |     |     |             | php\*       |
-| php-xmlrpc             |      |         |  x  |     |     |             | php\*       |
-| php-mysql              |      |         |  x  |     |     |             | php\*       |
-| php-gd                 |      |         |  x  |     |     |             | php\*       |
-| php-xml                |      |         |  x  |     |     |             | php\*       |
-| php-zip                |      |         |  x  |     |     |             | php\*       |
-| lua                    |      |         |  x  |     |     |             | dev         |
-| jre_headless           |      |         |  x  |     |     |      x      | dev         |
-| jdk                    |      |         |  x  |     |     |      x      | dev         |
-| ant                    |      |         |  x  |     |     |             | dev         |
-| maven                  |      |         |  x  |     |     |             | dev         |
-| gradle                 |      |         |  x  |     |     |             | dev         |
-| snap                   |      |         |  x  |     |     |             | system      |
-| qemu_guest_agent       |      |         |  x  |     |     |             | system      |
-| rasp_pi_pkg            |      |         |  x  |     |     |             | system      |
-| resolvconf             |      |         |  x  |     |     |             | vpn         |
-| wireguard              |      |         |  x  |     |     |             | vpn         |
-| openvpn\*              |      |         |  x  |     |     |             | vpn         |
-| openconnect            |      |         |  x  |     |     |             | vpn         |
-| latex\*                |      |         |  x  |     |     |             | office      |
-| pandoc\*               |      |         |  x  |     |     |             | office      |
-| john_the_ripper        |  x   |  TODO   |  x  |     |     |             | pen         |
-| nmap                   |  x   |  TODO   |  x  |     |     |             | pen         |
-| juju                   |  x   |         |     |     |     |             | sys         |
-| maas                   |  x   |         |     |     |     |             | sys         |
-| microk8s               |  x   |         |     |     |     |             | sys         |
-| kubectl                |  x   |         |     |     |     |             | sys         |
-| helm                   |  x   |         |     |     |     |             | sys         |
-| multipass              |  x   |         |     |     |     |             | sys         |
-| btop                   |  x   |         |     |     |     |             | sys         |
-| glow                   |  x   |         |     |     |     |             | sys         |
-| go                     |  x   |         |     |     |     |             | dev         |
-| httpie                 |  x   |         |     |     |     |             | dev         |
-| node                   |  x   |         |     |     |     |             | dev         |
-| openjdk                |  x   |         |     |     |     |             | dev         |
-| openjfx                |  x   |         |     |     |     |             | dev         |
-| ruby                   |  x   |         |     |     |     |             | dev         |
-| rust                   |  x   |         |     |     |     |             | dev         |
-| shellcheck             |  x   |         |     |     |     |             | dev         |
-| git                    |      |         |  x  |     |     |      x      | sys         |
-| zsh                    |      |         |  x  |     |     |      x      | sys         |
-| tmux                   |      |         |     |     |     |      x      | sys         |
-| nvim                   |      |         |     |     |     |      x      | sys         |
-| python\*               |      |         |  x  |     |     |             | dev         |
-| python pip\*           |      |         |  x  |     |     |             | dev         |
-| python venv\*          |      |         |  x  |     |     |             | dev         |
-| python dev\*           |      |         |  x  |     |     |             | dev         |
-| s_tui                  |      |         |     |  x  |     |             | sys         |
-| virtualenv             |      |         |     |  x  |     |             | dev         |
-| ruff                   |      |         |     |  x  |     |             | dev         |
-| autopep8               |      |         |     |  x  |     |             | dev         |
-| black                  |      |         |     |  x  |     |             | dev         |
-| mypy                   |      |         |     |  x  |     |             | dev         |
-| pre_commit             |      |         |     |  x  |     |             | dev         |
-| uv                     |      |         |     |  x  |     |             | dev         |
-| openconnect_sso        |      |         |     |  x  |     |             | sys         |
-| ansible\*              |      |         |     |  x  |     |             | sys         |
-| kompose                |      |         |     |     |  x  |             | dev         |
-| act                    |      |         |     |     |  x  |             | dev         |
+| App                    | snap | flathub | apt | pip | go  | source/conf | Enable flag                               | topic       |
+| :--------------------- | :--: | :-----: | :-: | :-: | :-: | :---------: | :---------------------------------------- | :---------- |
+| curl                   |      |         |  x  |     |     |             | apt_base                                  | base\*      |
+| rsync                  |      |         |  x  |     |     |             | apt_base                                  | base\*      |
+| git                    |      |         |  x  |     |     |             | apt_base, inst_git_conf                   | base\*      |
+| vim                    |      |         |  x  |     |     |             | apt_base                                  | base\*      |
+| nano                   |      |         |  x  |     |     |             | apt_base                                  | base\*      |
+| duf                    |      |         |  x  |     |     |             | apt_duf                                   | tool\*      |
+| eza                    |      |         |  x  |     |     |             | apt_eza                                   | tool\*      |
+| bat                    |      |         |  x  |     |     |             | apt_bat                                   | tool\*      |
+| ncdu                   |      |         |  x  |     |     |             | apt_ncdu                                  | tool\*      |
+| dirmngr                |      |         |  x  |     |     |             | apt_auth_priv                             | auth_priv\* |
+| gnupg                  |      |         |  x  |     |     |             | apt_auth_priv                             | auth_priv\* |
+| libpam-u2f             |      |         |  x  |     |     |             | apt_auth_priv                             | auth_priv\* |
+| libfido2-dev           |      |         |  x  |     |     |             | apt_auth_priv                             | auth_priv\* |
+| openssl                |      |         |  x  |     |     |             | apt_cert                                  | cert\*      |
+| ca-certificates        |      |         |  x  |     |     |             | apt_cert                                  | cert\*      |
+| apt-transport-https    |      |         |  x  |     |     |             | apt_cert                                  | cert\*      |
+| rar                    |      |         |  x  |     |     |             | apt_archive                               | archive\*   |
+| unrar                  |      |         |  x  |     |     |             | apt_archive                               | archive\*   |
+| zip                    |      |         |  x  |     |     |             | apt_archive                               | archive\*   |
+| p7zip-full             |      |         |  x  |     |     |             | apt_archive                               | archive\*   |
+| xz-utils               |      |         |  x  |     |     |             | apt_archive                               | archive\*   |
+| pigz                   |      |         |  x  |     |     |             | apt_archive                               | archive\*   |
+| jq                     |      |         |  x  |     |     |             | apt_dev                                   | dev\*       |
+| iftop                  |      |         |  x  |     |     |             | apt_dev                                   | dev\*       |
+| htop                   |      |         |  x  |     |     |             | apt_dev                                   | dev\*       |
+| iotop                  |      |         |  x  |     |     |             | apt_dev                                   | dev\*       |
+| nvtop                  |      |         |  x  |     |     |             | apt_dev                                   | dev\*       |
+| powertop               |      |         |  x  |     |     |             | apt_dev                                   | dev\*       |
+| sysstat                |      |         |  x  |     |     |             | apt_dev                                   | dev\*       |
+| sysbench               |      |         |  x  |     |     |             | apt_dev                                   | dev\*       |
+| smem                   |      |         |  x  |     |     |             | apt_dev                                   | dev\*       |
+| iozone3                |      |         |  x  |     |     |             | apt_dev                                   | dev\*       |
+| haveged                |      |         |  x  |     |     |             | apt_dev                                   | dev\*       |
+| ethtool                |      |         |  x  |     |     |             | apt_dev                                   | dev\*       |
+| net-tools              |      |         |  x  |     |     |             | apt_base                                  | dev\*       |
+| iperf3                 |      |         |  x  |     |     |             | apt_dev                                   | dev\*       |
+| stress                 |      |         |  x  |     |     |             | apt_dev                                   | dev\*       |
+| stress-ng              |      |         |  x  |     |     |             | apt_dev                                   | dev\*       |
+| freeglut3-dev          |      |         |  x  |     |     |             | apt_build                                 | build\*     |
+| cmake                  |      |         |  x  |     |     |             | apt_build                                 | build\*     |
+| g++                    |      |         |  x  |     |     |             | apt_build                                 | build\*     |
+| build-essential        |      |         |  x  |     |     |             | apt_build                                 | build\*     |
+| autoconf               |      |         |  x  |     |     |             | apt_build                                 | build\*     |
+| pkg-config             |      |         |  x  |     |     |             | apt_build                                 | build\*     |
+| mesa-utils             |      |         |  x  |     |     |             | apt_build                                 | build\*     |
+| libgl1-mesa-dev        |      |         |  x  |     |     |             | apt_libs                                  | libs\*      |
+| libegl1-mesa-dev       |      |         |  x  |     |     |             | apt_libs                                  | libs\*      |
+| libgles2-mesa          |      |         |  x  |     |     |             | apt_libs                                  | libs\*      |
+| libgles2-mesa-dev      |      |         |  x  |     |     |             | apt_libs                                  | libs\*      |
+| libnet1-dev            |      |         |  x  |     |     |             | apt_libs                                  | libs\*      |
+| libnet1                |      |         |  x  |     |     |             | apt_build                                 | libs\*      |
+| libpcap0.8-dev         |      |         |  x  |     |     |             | apt_build                                 | libs\*      |
+| libpcap0.8             |      |         |  x  |     |     |             | apt_build                                 | libs\*      |
+| libpcap-dev            |      |         |  x  |     |     |             | apt_build                                 | libs\*      |
+| libssl-dev             |      |         |  x  |     |     |             | apt_libs                                  | libs\*      |
+| zlib1g-dev             |      |         |  x  |     |     |             | apt_libs                                  | libs\*      |
+| libxml2-dev            |      |         |  x  |     |     |             | apt_libs                                  | libs\*      |
+| libxslt1-dev           |      |         |  x  |     |     |             | apt_libs                                  | libs\*      |
+| libffi-dev             |      |         |  x  |     |     |             | apt_libs                                  | libs\*      |
+| libpq-dev              |      |         |  x  |     |     |             | apt_libs                                  | libs\*      |
+| libgirepository1.0-dev |      |         |  x  |     |     |             | apt_libs                                  | libs\*      |
+| libgpgme-dev           |      |         |  x  |     |     |             | apt_libs                                  | libs\*      |
+| libboost-dev           |      |         |  x  |     |     |             | apt_libs                                  | libs\*      |
+| php                    |      |         |  x  |     |     |             | apt_php                                   | php\*       |
+| php-gmp                |      |         |  x  |     |     |             | apt_php                                   | php\*       |
+| php-curl               |      |         |  x  |     |     |             | apt_php                                   | php\*       |
+| php-intl               |      |         |  x  |     |     |             | apt_php                                   | php\*       |
+| php-mbstring           |      |         |  x  |     |     |             | apt_php                                   | php\*       |
+| php-xmlrpc             |      |         |  x  |     |     |             | apt_php                                   | php\*       |
+| php-mysql              |      |         |  x  |     |     |             | apt_php                                   | php\*       |
+| php-gd                 |      |         |  x  |     |     |             | apt_php                                   | php\*       |
+| php-xml                |      |         |  x  |     |     |             | apt_php                                   | php\*       |
+| php-zip                |      |         |  x  |     |     |             | apt_php                                   | php\*       |
+| lua                    |      |         |  x  |     |     |             | apt_lua                                   | dev         |
+| jre_headless           |      |         |  x  |     |     |      x      | apt_java_jre_headless                     | dev         |
+| jdk                    |      |         |  x  |     |     |      x      | apt_java_jdk, snap_openjdk                | dev         |
+| ant                    |      |         |  x  |     |     |             | apt_java_ant                              | dev         |
+| maven                  |      |         |  x  |     |     |             | apt_java_maven                            | dev         |
+| gradle                 |      |         |  x  |     |     |             | apt_java_gradle                           | dev         |
+| snap                   |      |         |  x  |     |     |             | apt_snap                                  | system      |
+| qemu_guest_agent       |      |         |  x  |     |     |             | apt_qemu_guest_agent                      | system      |
+| rasp_pi_pkg            |      |         |  x  |     |     |             | apt_rasp_pi_pkg                           | system      |
+| wireguard              |      |         |  x  |     |     |             | apt_vpn_wireguard                         | vpn         |
+| openvpn\*              |      |         |  x  |     |     |             | apt_vpn_openvpn                           | vpn         |
+| openconnect            |      |         |  x  |     |     |             | apt_vpn_openconnect                       | vpn         |
+| latex\*                |      |         |  x  |     |     |             | apt_latex                                 | office      |
+| pandoc\*               |      |         |  x  |     |     |             | apt_pandoc                                | office      |
+| john_the_ripper        |  x   |  TODO   |  x  |     |     |             | apt_john_the_ripper, snap_john_the_ripper | pen         |
+| nmap                   |  x   |  TODO   |  x  |     |     |             | apt_nmap, snap_nmap                       | pen         |
+| juju                   |  x   |         |     |     |     |             | snap_juju                                 | sys         |
+| maas                   |  x   |         |     |     |     |             | snap_maas                                 | sys         |
+| microk8s               |  x   |         |     |     |     |             | snap_microk8s                             | sys         |
+| kubectl                |  x   |         |     |     |     |             | snap_kubectl                              | sys         |
+| helm                   |  x   |         |     |     |     |             | snap_helm                                 | sys         |
+| multipass              |  x   |         |     |     |     |             | snap_multipass                            | sys         |
+| btop                   |  x   |         |     |     |     |             | snap_btop                                 | sys         |
+| glow                   |  x   |         |     |     |     |             | snap_glow                                 | sys         |
+| go                     |  x   |         |     |     |     |             | snap_go                                   | dev         |
+| httpie                 |  x   |         |     |     |     |             | snap_httpie                               | dev         |
+| node                   |  x   |         |     |     |     |             | snap_node                                 | dev         |
+| openjdk                |  x   |         |     |     |     |             | snap_openjdk                              | dev         |
+| openjfx                |  x   |         |     |     |     |             | snap_openjfx                              | dev         |
+| ruby                   |  x   |         |     |     |     |             | snap_ruby                                 | dev         |
+| rust                   |  x   |         |     |     |     |             | snap_rust                                 | dev         |
+| shellcheck             |  x   |         |     |     |     |             | snap_shellcheck                           | dev         |
+| git                    |      |         |  x  |     |     |      x      | apt_base, inst_git_conf                   | sys         |
+| zsh                    |      |         |  x  |     |     |      x      | inst_zsh_conf                             | sys         |
+| tmux                   |      |         |     |     |     |      x      | inst_tmux_conf                            | sys         |
+| nvim                   |      |         |     |     |     |      x      | inst_nvim_conf                            | sys         |
+| python\*               |      |         |  x  |     |     |             | apt_python                                | dev         |
+| python pip\*           |      |         |  x  |     |     |             | apt_python_pip                            | dev         |
+| python venv\*          |      |         |  x  |     |     |             | apt_python_venv                           | dev         |
+| python dev\*           |      |         |  x  |     |     |             | apt_python_dev                            | dev         |
+| s_tui                  |      |         |     |  x  |     |             | pip_s_tui                                 | sys         |
+| virtualenv             |      |         |     |  x  |     |             | pip_virtualenv                            | dev         |
+| ruff                   |      |         |     |  x  |     |             | pip_ruff                                  | dev         |
+| autopep8               |      |         |     |  x  |     |             | pip_autopep8                              | dev         |
+| black                  |      |         |     |  x  |     |             | pip_black                                 | dev         |
+| mypy                   |      |         |     |  x  |     |             | pip_mypy                                  | dev         |
+| pre_commit             |      |         |     |  x  |     |             | pip_pre_commit                            | dev         |
+| uv                     |      |         |     |  x  |     |             | pip_uv                                    | dev         |
+| openconnect_sso        |      |         |     |  x  |     |             | pip_openconnect_sso                       | sys         |
+| ansible\*              |      |         |     |  x  |     |             | pip_ansible                               | sys         |
+| kompose                |      |         |     |     |  x  |             | go_kompose                                | dev         |
+| act                    |      |         |     |     |  x  |             | go_act                                    | dev         |
 
 ## Dependencies
 
